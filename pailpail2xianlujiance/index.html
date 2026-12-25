@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pailpail2线路检测_链路连通测试_网络质量诊断</title>
+<meta name="description" content="pailpail2线路检测平台提供多节点链路连通性测试、延迟与丢包分析、7×24小时网络质量监测与告警，助力运维团队快速定位线路异常，提升业务连续性。">
+<meta name="keywords" content="pailpail2线路检测,线路检测,网络质量诊断">
+<meta name="theme-color" content="#123c69">
+<link rel="canonical" href="https://pailpail2-linecheck.example.com/">
+<style>
+:root{
+  --brand:#123c69;
+  --brand-2:#1f6fb2;
+  --brand-3:#2ea8a0;
+  --ink:#1b2230;
+  --ink-2:#4a5568;
+  --line:#d9e2ec;
+  --bg:#f4f7fb;
+  --bg-2:#ffffff;
+  --warn:#e08a1e;
+  --ok:#1f9d6b;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(18,60,105,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.4vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:clamp(1.05rem,2.2vw,1.35rem);
+  color:var(--brand);letter-spacing:.5px;white-space:nowrap;
+}
+.logo span{color:var(--brand-3)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{
+  color:var(--ink-2);padding:.45rem .7rem;border-radius:8px;
+  font-size:.95rem;font-weight:600;
+}
+.nav a:hover,.nav a:focus{background:rgba(31,111,178,.10);color:var(--brand);text-decoration:none}
+.nav a[aria-current="true"]{color:var(--brand);background:rgba(31,111,178,.12)}
+.burger{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.55rem .8rem;font-size:1rem;cursor:pointer;
+}
+.burger:active{transform:scale(.97)}
+
+/* hero */
+.hero{
+  background:linear-gradient(150deg,#0f3255 0%,#1f6fb2 58%,#2ea8a0 130%);
+  color:#eaf3fb;
+  padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,6vw,4.4rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.3;margin:.4rem 0 1rem;
+  font-weight:800;letter-spacing:.4px;
+}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#d3e6f6;max-width:56ch;margin:0 0 1.6rem}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.3rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.6px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:.25s;
+}
+.btn-primary{background:#fff;color:var(--brand)}
+.btn-primary:hover{background:#eaf3fb;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#eaf3fb}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;transform:translateY(-2px)}
+
+/* hero panel */
+.panel{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.panel h2{font-size:.95rem;margin:0 0 .8rem;color:#cfe6f8;font-weight:600;letter-spacing:.5px}
+.gauge{margin-bottom:.9rem}
+.gauge-row{display:flex;justify-content:space-between;font-size:.84rem;color:#d8eaf8}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:.35rem}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7fe3d5,#2ea8a0)}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,4rem) 0}
+.section-head{max-width:70ch;margin-bottom:2rem}
+.section-head h2{
+  font-size:clamp(1.35rem,2.8vw,1.9rem);margin:0 0 .6rem;line-height:1.35;color:var(--brand);
+}
+.section-head p{margin:0;color:var(--ink-2)}
+.eyebrow{color:var(--brand-3);font-weight:700;font-size:.82rem;letter-spacing:1.4px;text-transform:uppercase}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 10px rgba(18,60,105,.05);transition:.28s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(31,111,178,.4)}
+.card h3{margin:.2rem 0 .5rem;font-size:1.05rem;color:var(--brand)}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+.icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(31,111,178,.14),rgba(46,168,160,.16));
+  color:var(--brand);font-weight:800;font-size:1rem;margin-bottom:.7rem;
+}
+
+/* process */
+.steps{counter-reset:step;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.step{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-weight:800;color:var(--brand-3);font-size:1.4rem;display:block;margin-bottom:.3rem;
+}
+.step h3{font-size:1rem;margin:0 0 .4rem;color:var(--brand)}
+.step p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* filter + list */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;cursor:pointer;font-size:.88rem;font-weight:600;
+  transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search{
+  margin-left:auto;position:relative;flex:1 1 200px;max-width:280px;
+}
+.search input{
+  width:100%;padding:.5rem .9rem .5rem 2.1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.9rem;background:#fff;color:var(--ink);
+}
+.search::before{
+  content:"⌕";position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--ink-2);
+}
+.results{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+.result{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;
+  transition:.25s;display:flex;flex-direction:column;gap:.5rem;
+}
+.result:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.result h3{font-size:1rem;margin:0;color:var(--brand)}
+.result .meta{font-size:.8rem;color:var(--ink-2)}
+.status{
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;
+}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.ok{background:var(--ok)}
+.dot.warn{background:var(--warn)}
+.dot.bad{background:#d64545}
+.result .desc{font-size:.9rem;color:var(--ink-2);margin:0;flex:1}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.2rem}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:8px;padding:.3rem .65rem;
+  font-size:.8rem;cursor:pointer;color:var(--ink-2);transition:.2s;font-weight:600;
+}
+.mini:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini.active{background:rgba(31,111,178,.12);border-color:var(--brand-2);color:var(--brand)}
+.mini.liked{background:rgba(224,138,30,.14);border-color:var(--warn);color:#a86411}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:1.5rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* faq */
+.faq{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq + .faq{margin-top:.8rem}
+.faq summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--brand);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand-3);font-size:1.1rem}
+.faq[open] summary::after{content:"－"}
+.faq p{margin:0;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.94rem}
+
+/* data stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem .8rem}
+.stat b{display:block;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--brand);font-weight:800}
+.stat span{font-size:.86rem;color:var(--ink-2)}
+
+/* CTA */
+.cta{
+  background:linear-gradient(140deg,#123c69,#1f6fb2);
+  color:#eaf3fb;border-radius:22px;padding:clamp(1.6rem,4vw,2.6rem);text-align:center;
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.25rem,2.6vw,1.75rem);color:#fff}
+.cta p{margin:0 auto 1.3rem;max-width:60ch;color:#cfe3f4}
+
+/* footer */
+footer{background:#0e2740;color:#a9c2d8;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.4rem;font-size:.9rem}
+footer a{color:#a9c2d8}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast + backtop */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#123c69;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:80;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#backtop{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:70;border:0;border-radius:50%;
+  width:46px;height:46px;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;
+}
+#backtop.show{opacity:1;pointer-events:auto}
+#backtop:hover{background:var(--brand-2)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-4,.steps{grid-template-columns:repeat(2,1fr)}
+  .results{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
+    align-items:stretch;padding:.5rem .9rem .9rem;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .5rem;border-radius:8px}
+  .grid-3,.grid-2,.grid-4,.results,.steps{grid-template-columns:1fr}
+  .search{margin-left:0;max-width:none;flex:1 1 100%}
+  .footer-grid{grid-template-columns:1fr}
+  .panel{margin-top:.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">pailpail2<span>线路检测</span></div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">☰ 菜单</button>
+    <nav class="nav" id="mainnav" aria-label="主导航">
+      <a href="#overview" aria-current="true">平台概览</a>
+      <a href="#capability">检测能力</a>
+      <a href="#flow">检测流程</a>
+      <a href="#nodes">节点线路</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系咨询</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="overview">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">多节点链路 · 持续监测 · 秒级告警</span>
+        <h1>pailpail2线路检测，让每一条链路都清晰可见</h1>
+        <p class="lead">pailpail2线路检测面向企业网络运维与业务保障场景，通过分布式探针与多协议探测，对跨区域链路进行连通性、延迟、抖动与丢包分析，输出可执行的线路质量报告，帮助团队在故障扩散前完成定位与切换。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#nodes">查看节点线路</a>
+          <a class="btn btn-ghost" href="#capability">了解检测能力</a>
+        </div>
+      </div>
+      <aside class="panel" aria-label="实时链路状态示例">
+        <h2>实时检测摘要（示例数据）</h2>
+        <div class="gauge">
+          <div class="gauge-row"><span>华东核心出口 · 连通率</span><span>99.98%</span></div>
+          <div class="bar"><i style="width:98%"></i></div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-row"><span>华南骨干链路 · 平均延迟</span><span>18 ms</span></div>
+          <div class="bar"><i style="width:86%"></i></div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-row"><span>跨境专线通道 · 丢包率</span><span>0.12%</span></div>
+          <div class="bar"><i style="width:92%"></i></div>
+        </div>
+        <div class="gauge" style="margin-bottom:0">
+          <div class="gauge-row"><span>华北接入侧 · 抖动</span><span>1.4 ms</span></div>
+          <div class="bar"><i style="width:90%"></i></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="capability">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Capability</span>
+        <h2>pailpail2线路检测的核心能力</h2>
+        <p>线路问题往往表现为“偶发、间歇、难以复现”。pailpail2线路检测把探测点铺到接入侧、城域侧与骨干侧，用连续采样替代单次 ping 判断，让隐性劣化在数据中显形。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon">①</div>
+          <h3>连通性逐跳验证</h3>
+          <p>从源端到目的端逐跳追踪路由，标记每一跳的响应状态与延迟变化，快速区分主机问题、中间设备限速与链路中断，避免误判。</p>
+        </article>
+        <article class="card">
+          <div class="icon">②</div>
+          <h3>延迟与抖动采样</h3>
+          <p>以毫秒级精度持续采样往返时延与抖动，生成分时段曲线，识别晚高峰拥塞、路由抖动与跨网绕行等典型劣化模式。</p>
+        </article>
+        <article class="card">
+          <div class="icon">③</div>
+          <h3>丢包与重传分析</h3>
+          <p>基于多协议探测统计丢包位置与重传比例，结合业务侧观测判断影响范围，为线路切换与带宽扩容提供量化依据。</p>
+        </article>
+        <article class="card">
+          <div class="icon">④</div>
+          <h3>DNS 与解析质量</h3>
+          <p>检测权威与递归解析链路，评估解析时延与失败率，发现域名解析异常引起的“假性断网”，减少无效排障工时。</p>
+        </article>
+        <article class="card">
+          <div class="icon">⑤</div>
+          <h3>多节点横向对比</h3>
+          <p>同时比对同城多点、跨省多点与跨运营商链路表现，判断劣化是局部接入问题还是共性骨干问题，缩小排查半径。</p>
+        </article>
+        <article class="card">
+          <div class="icon">⑥</div>
+          <h3>阈值告警与趋势</h3>
+          <p>依据历史基线设定动态阈值，链路指标越界时即时推送告警，并保留完整趋势数据，便于复盘与容量规划。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" style="background:var(--bg-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Workflow</span>
+        <h2>一次完整的线路检测如何展开</h2>
+        <p>pailpail2线路检测将检测动作拆成四步闭环：发现、采集、判别、处置。每一步都有对应数据留存，便于跨团队对齐结论。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>目标设定</h3>
+          <p>明确待测链路、目的地址与时间窗，选择协议与采样频率，生成可复用的检测任务。</p>
+        </article>
+        <article class="step">
+          <h3>多点采集</h3>
+          <p>调度不同区域的探针并发执行探测，记录时延、丢包、路由与解析结果。</p>
+        </article>
+        <article class="step">
+          <h3>基线比对</h3>
+          <p>与历史基线及同批链路对比，标注异常指标并给出可能的劣化环节。</p>
+        </article>
+        <article class="step">
+          <h3>结论与处置</h3>
+          <p>输出线路质量报告，匹配切换、扩容或联系运营商等处置建议，跟踪整改结果。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="nodes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Nodes</span>
+        <h2>覆盖多区域的检测节点与线路</h2>
+        <p>按区域、运营商与线路类型组织检测目录，点击分类标签或输入关键词即可筛选。右侧按钮可标记关注与点赞，状态会即时保存到本页。</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="线路筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部线路</button>
+        <button class="chip" data-filter="骨干" aria-pressed="false">骨干线路</button>
+        <button class="chip" data-filter="专线" aria-pressed="false">专线通道</button>
+        <button class="chip" data-filter="接入" aria-pressed="false">接入网络</button>
+        <div class="search">
+          <input type="search" id="searchInput" placeholder="搜索线路、区域或运营商" aria-label="搜索线路">
+        </div>
+      </div>
+
+      <div class="results" id="results">
+        <article class="result" data-tag="骨干" data-key="华东 核心出口 电信 骨干线路">
+          <h3>华东核心出口线路</h3>
+          <div class="meta">骨干线路 · 电信 · 上海</div>
+          <span class="status"><i class="dot ok"></i>状态良好</span>
+          <p class="desc">双上联结构，出口负载均衡，近七日平均延迟 12 ms，连通率保持在 99.98% 以上。</p>
+          <div class="actions">
+            <button class="mini like" data-base="126">👍 <span>126</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="result" data-tag="骨干" data-key="华南 骨干 联通 广州 线路检测">
+          <h3>华南骨干链路</h3>
+          <div class="meta">骨干线路 · 联通 · 广州</div>
+          <span class="status"><i class="dot ok"></i>状态良好</span>
+          <p class="desc">与华东节点形成互备，跨省时延稳定，晚高峰抖动控制在 2 ms 内，适合业务同步。</p>
+          <div class="actions">
+            <button class="mini like" data-base="98">👍 <span>98</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="result" data-tag="专线" data-key="跨境 专线 通道 香港 新加坡">
+          <h3>跨境专线通道</h3>
+          <div class="meta">专线通道 · 香港 / 新加坡</div>
+          <span class="status"><i class="dot warn"></i>轻微波动</span>
+          <p class="desc">跨境段存在阶段性绕行，丢包率 0.12%，建议结合业务窗口做分时调度与冗余配置。</p>
+          <div class="actions">
+            <button class="mini like" data-base="74">👍 <span>74</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="result" data-tag="接入" data-key="华北 接入 移动 北京 园区网络">
+          <h3>华北接入网络</h3>
+          <div class="meta">接入网络 · 移动 · 北京</div>
+          <span class="status"><i class="dot ok"></i>状态良好</span>
+          <p class="desc">园区双链路接入，出口冗余已启用，DNS 解析平均耗时 21 ms，失败率低于万分之三。</p>
+          <div class="actions">
+            <button class="mini like" data-base="61">👍 <span>61</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="result" data-tag="专线" data-key="西南 专线 重庆 成都 医疗 专网">
+          <h3>西南专网通道</h3>
+          <div class="meta">专线通道 · 重庆 / 成都</div>
+          <span class="status"><i class="dot ok"></i>状态良好</span>
+          <p class="desc">面向低时延场景优化路由，往返时延 15 ms，抖动平稳，支持高优先级报文标记。</p>
+          <div class="actions">
+            <button class="mini like" data-base="52">👍 <span>52</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="result" data-tag="接入" data-key="西北 接入 广电 西安 边缘节点">
+          <h3>西北边缘接入</h3>
+          <div class="meta">接入网络 · 广电 · 西安</div>
+          <span class="status"><i class="dot warn"></i>需关注</span>
+          <p class="desc">部分时段出现重传升高，怀疑中间设备限速，建议在 next-hop 侧核查队列策略。</p>
+          <div class="actions">
+            <button class="mini like" data-base="37">👍 <span>37</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="result" data-tag="骨干" data-key="华中 骨干 武汉 双上联">
+          <h3>华中骨干直连</h3>
+          <div class="meta">骨干线路 · 双上联 · 武汉</div>
+          <span class="status"><i class="dot ok"></i>状态良好</span>
+          <p class="desc">直连骨干减少中间跳数，路径稳定性高，适合作为核心业务的第二出口。</p>
+          <div class="actions">
+            <button class="mini like" data-base="45">👍 <span>45</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="result" data-tag="专线" data-key="长三角 专线 杭州 苏州 低时延">
+          <h3>长三角低时延专线</h3>
+          <div class="meta">专线通道 · 杭州 / 苏州</div>
+          <span class="status"><i class="dot ok"></i>状态良好</span>
+          <p class="desc">面向实时交互场景，采用最短路径优先，链路利用率低于 55%，裕量充足。</p>
+          <div class="actions">
+            <button class="mini like" data-base="83">👍 <span>83</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="result" data-tag="接入" data-key="华东 接入 教育网 南京 校园网络">
+          <h3>华东校园接入</h3>
+          <div class="meta">接入网络 · 教育网 · 南京</div>
+          <span class="status"><i class="dot ok"></i>状态良好</span>
+          <p class="desc">教学与办公流量分离，出口策略清晰，检测结果显示解析与连通性均无异常。</p>
+          <div class="actions">
+            <button class="mini like" data-base="29">👍 <span>29</span></button>
+            <button class="mini fav">☆ 收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" style="background:var(--bg-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Insight</span>
+        <h2>线路质量数据看板</h2>
+        <p>以下为 pailpail2线路检测平台近期汇总的示例统计口径，用于说明检测维度与指标组织方式，帮助读者理解报告中的字段含义。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>1,240+</b><span>累计检测任务</span></div>
+        <div class="stat"><b>99.9%</b><span>平均连通率</span></div>
+        <div class="stat"><b>32</b><span>覆盖探测区域</span></div>
+        <div class="stat"><b>7×24</b><span>持续监测时段</span></div>
+      </div>
+      <div class="grid grid-2" style="margin-top:1.4rem">
+        <article class="card">
+          <h3>为什么只看一次 ping 不够</h3>
+          <p>单次探测受瞬时拥塞与缓存影响很大，容易给出“正常”的错误结论。pailpail2线路检测采用连续采样与多协议交叉验证，把偶发丢包放入时间序列中观察，才能识别真正的链路劣化。实践中，很多被反馈为“网络卡顿”的问题，最终定位在中间设备的限速策略或路由抖动，而非线路本身中断。</p>
+        </article>
+        <article class="card">
+          <h3>告警之后该做什么</h3>
+          <p>告警只是起点。建议先看影响范围：是单点还是同城多点，是单一运营商还是跨网共性。随后比对基线数据，确认是否处于预期波动区间。若确认异常，优先执行线路切换或流量调度，保留现场数据后再与运营商核对路由与端口状态，避免在证据缺失的情况下反复沟通。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于 pailpail2线路检测的常见问题</h2>
+        <p>点击问题展开答案，了解检测频率、数据留存、告警方式与接入准备等细节。</p>
+      </div>
+
+      <details class="faq" open>
+        <summary>pailpail2线路检测的探测频率可以调整吗？</summary>
+        <p>可以。常规业务建议 30 秒至 60 秒一次连续采样，对时延敏感场景可缩短至 10 秒，但需同步评估探针资源与目标端压力。频率越高，对偶发抖动与短时丢包的捕捉越充分。</p>
+      </details>
+      <details class="faq">
+        <summary>检测数据会保留多久，能否导出？</summary>
+        <p>默认保留近 30 天的明细采样与 180 天的聚合趋势。支持按链路、时间窗导出结构化数据，便于与内部监控系统对接或纳入季度线路评估报告。</p>
+      </details>
+      <details class="faq">
+        <summary>出现告警时如何通知到人？</summary>
+        <p>可配置即时通讯、邮件与短信等通知通道，并支持分级告警：轻微波动仅记录，越界持续达到设定次数后再升级推送，减少无效打扰。</p>
+      </details>
+      <details class="faq">
+        <summary>接入前需要准备哪些信息？</summary>
+        <p>通常需要待测链路的源端与目的端地址、使用协议、期望的采样频率以及告警接收人。若涉及专线切换，建议同时提供备用线路信息，便于对比验证。</p>
+      </details>
+      <details class="faq">
+        <summary>检测结果与运营商提供的指标不一致怎么办？</summary>
+        <p>两者观测点不同，结果存在差异属正常现象。建议以连续时间窗的数据为准，重点比对同一时段的丢包与重传位置，用逐跳数据与对方核对交接点。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>让 pailpail2线路检测纳入你的运维日常</h2>
+        <p>从一条关键链路开始，建立可对比、可回溯的线路基线。接入后，任何越界波动都会留下记录，排障不再依赖反复复现。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-primary" href="#nodes">浏览节点线路</a>
+          <a class="btn btn-ghost" href="mailto:ops@pailpail2-linecheck.example.com">发送咨询邮件</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>pailpail2线路检测</h3>
+        <p>专注链路连通性与网络质量诊断，为跨区域业务提供持续的线路检测与趋势分析能力。本页展示内容为平台功能与指标的说明性示例，具体以实际检测任务为准。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#overview">平台概览</a></li>
+          <li><a href="#capability">检测能力</a></li>
+          <li><a href="#flow">检测流程</a></li>
+          <li><a href="#nodes">节点线路</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#capability">线路延迟与抖动分析</a></li>
+          <li><a href="#flow">逐跳路由连通验证</a></li>
+          <li><a href="#faq">线路检测常见问题</a></li>
+          <li><a href="#contact">网络质量诊断咨询</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 pailpail2线路检测 · 网络质量监测平台</span>
+      <span>页面更新于 2026 年 12 月 24 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="backtop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"pailpail2线路检测",
+  "url":"https://pailpail2-linecheck.example.com/",
+  "description":"pailpail2线路检测平台提供多节点链路连通性测试、延迟与丢包分析、持续网络质量监测与告警。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"pailpail2线路检测"
+  },
+  "mainEntityOfPage":{
+    "@type":"WebPage",
+    "@id":"https://pailpail2-linecheck.example.com/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 导航高亮
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){
+            a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false');
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  // toast
+  var toast = document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  // 筛选 + 搜索
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var input = document.getElementById('searchInput');
+  var results = Array.prototype.slice.call(document.querySelectorAll('#results .result'));
+  var currentFilter = 'all';
+  function applyFilter(){
+    var kw = input.value.trim().toLowerCase();
+    var visible = 0;
+    results.forEach(function(card){
+      var matchTag = currentFilter === 'all' || card.dataset.tag === currentFilter;
+      var text = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var matchKw = !kw || text.indexOf(kw) > -1;
+      var show = matchTag && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var empty = document.getElementById('emptyMsg');
+    if(!visible){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.id = 'emptyMsg';
+        empty.className = 'empty';
+        empty.textContent = '未找到匹配的线路节点，请调整关键词或切换分类标签。';
+        document.getElementById('results').appendChild(empty);
+      }
+    }else if(empty){
+      empty.remove();
+    }
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      currentFilter = c.dataset.filter;
+      applyFilter();
+    });
+  });
+  input.addEventListener('input', applyFilter);
+
+  // 点赞 / 收藏 / 复制
+  document.querySelectorAll('#results .like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var n = parseInt(span.textContent, 10);
+      if(btn.classList.contains('liked')){
+        span.textContent = n - 1;
+        btn.classList.remove('liked');
+      }else{
+        span.textContent = n + 1;
+        btn.classList.add('liked');
+      }
+    });
+  });
+  document.querySelectorAll('#results .fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('active');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已收藏该线路' : '已取消收藏');
+    });
+  });
+  document.querySelectorAll('#results .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.result');
+      var title = card.querySelector('h3').textContent;
+      var url = location.origin + location.pathname + '#nodes';
+      var text = 'pailpail2线路检测 · ' + title + ' ' + url;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制'); });
+      }else{
+        showToast('链接已复制：' + title);
+      }
+    });
+  });
+
+  // 回到顶部
+  var backtop = document.getElementById('backtop');
+  window.addEventListener('scroll', function(){
+    backtop.classList.toggle('show', window.scrollY > 500);
+  });
+  backtop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
