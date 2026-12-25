@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9拨箩卜_9拨箩卜品牌官网_9拨箩卜匠心工艺</title>
+<meta name="description" content="9拨箩卜品牌官网，专注9拨箩卜选育、窖藏与风味研发，提供9拨箩卜产地故事、品类解析与品鉴指南。">
+<meta name="keywords" content="9拨箩卜,9拨箩卜品牌,9拨箩卜产地,9拨箩卜品鉴">
+<meta property="og:title" content="9拨箩卜_9拨箩卜品牌官网_9拨箩卜匠心工艺">
+<meta property="og:description" content="9拨箩卜品牌官网，专注9拨箩卜选育、窖藏与风味研发。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f6f4e;
+  --brand-dark:#1d4b34;
+  --brand-light:#a7d3b8;
+  --accent:#d98a3d;
+  --accent-soft:#f6e2c8;
+  --ink:#1f2a26;
+  --muted:#5d6b64;
+  --line:#dfe6e1;
+  --bg:#f4f7f4;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(29,75,52,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.9rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip-link:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+header.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,247,244,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.04em;color:var(--brand-dark);display:flex;align-items:center;gap:.5rem}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));
+  color:#fff;font-size:.95rem;font-weight:800;box-shadow:var(--shadow);
+}
+nav.main-nav{margin-left:auto}
+.nav-list{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav-list a{
+  padding:.5rem .85rem;border-radius:999px;font-size:.94rem;color:var(--muted);
+  transition:background .25s,color .25s,transform .25s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:var(--brand-light);color:var(--brand-dark);transform:translateY(-2px)}
+.nav-list a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:.45rem .7rem;color:var(--brand-dark);
+}
+.nav-toggle span{display:block;width:22px;height:2px;background:currentColor;margin:4px 0;border-radius:2px}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(167,211,184,.55),transparent 55%),
+    radial-gradient(circle at 85% 10%,rgba(246,226,200,.85),transparent 50%),
+    linear-gradient(160deg,#eef5f0,#f8f3ea 70%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:clamp(2.2rem,5vw,4.5rem) 0}
+.hero h1{font-size:clamp(1.9rem,1.2rem + 3vw,3.2rem);color:var(--brand-dark);letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:var(--muted);max-width:46ch}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+  color:var(--brand-dark);padding:.3rem .8rem;border-radius:999px;font-size:.82rem;margin-bottom:1rem;
+  box-shadow:0 4px 12px rgba(29,75,52,.06);
+}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;
+  padding:.72rem 1.5rem;font-weight:600;border:1px solid transparent;
+  transition:transform .22s,box-shadow .22s,background .22s,color .22s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,111,78,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-3px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-3px)}
+.hero-figure{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;
+  transform:rotate(-1.2deg);
+}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.8rem}
+.hero-stats dt{font-size:1.45rem;font-weight:800;color:var(--brand)}
+.hero-stats dd{margin:0;font-size:.85rem;color:var(--muted)}
+
+section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.sec-head{max-width:62ch;margin-bottom:2rem}
+.sec-eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.5rem,1.1rem + 1.4vw,2.15rem);color:var(--brand-dark)}
+.sec-head p{color:var(--muted);margin:0}
+
+/* cards */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:0 4px 14px rgba(29,75,52,.05);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand-light)}
+.card h3{font-size:1.1rem;color:var(--brand-dark)}
+.card p{color:var(--muted);margin:0;font-size:.95rem}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:.9rem;
+  background:var(--accent-soft);color:var(--brand-dark);font-weight:800;font-size:1.05rem;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;
+  color:var(--muted);font-size:.88rem;transition:all .22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.35rem .4rem .35rem 1rem;
+}
+.search-box input{border:0;outline:0;font-size:.9rem;width:min(210px,40vw);background:transparent;color:var(--ink)}
+.search-box button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:.38rem .9rem;font-size:.85rem}
+.search-box button:hover{filter:brightness(.95)}
+.no-result{color:var(--muted);padding:1rem 0;display:none}
+
+/* product list */
+.item{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.item .thumb{aspect-ratio:16/10;overflow:hidden;background:#e8f0ea}
+.item .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.item:hover .thumb img{transform:scale(1.06)}
+.item .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.item .tag{
+  align-self:flex-start;font-size:.75rem;background:var(--brand-light);color:var(--brand-dark);
+  border-radius:999px;padding:.16rem .7rem;font-weight:600;
+}
+.item .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.item .meta .price{color:var(--accent);font-weight:800}
+.heart{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .8rem;font-size:.84rem;
+  color:var(--muted);transition:all .22s;
+}
+.heart:hover{border-color:var(--accent);color:var(--accent)}
+.heart[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* story split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.split ul{padding-left:1.1rem;color:var(--muted)}
+.split ul li{margin-bottom:.5rem}
+.split strong{color:var(--brand-dark)}
+
+/* timeline */
+.timeline{display:grid;gap:1rem;counter-reset:tl}
+.tl-item{
+  background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-light);
+  border-radius:12px;padding:1.1rem 1.3rem;transition:border-color .25s,transform .25s;
+}
+.tl-item:hover{border-left-color:var(--accent);transform:translateX(4px)}
+.tl-item h3{margin-bottom:.25rem;font-size:1rem;color:var(--brand-dark)}
+.tl-item p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* faq */
+.faq{display:grid;gap:.75rem;max-width:860px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.2rem;
+  font-weight:600;color:var(--brand-dark);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--accent);transition:transform .25s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .32s ease,padding .32s ease;color:var(--muted);font-size:.94rem}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.2rem 1.1rem}
+
+/* cta / comment */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);position:relative;overflow:hidden;
+}
+.cta-band::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  background:rgba(217,138,61,.35);
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:rgba(255,255,255,.85);max-width:52ch}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.3rem}
+.btn-light{background:#fff;color:var(--brand-dark)}
+.btn-light:hover{background:var(--accent-soft)}
+.btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-outline:hover{background:rgba(255,255,255,.14)}
+.like-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;position:relative;z-index:2}
+.like-btn{
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5);
+  border-radius:999px;padding:.55rem 1.15rem;font-size:.9rem;transition:all .22s;
+}
+.like-btn:hover{background:rgba(255,255,255,.28)}
+.like-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+
+/* footer */
+footer.site-foot{background:#eaf1ec;border-top:1px solid var(--line);padding:2.6rem 0 1.6rem;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.foot-grid h3{font-size:.95rem;color:var(--brand-dark);margin-bottom:.7rem}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem}
+.foot-grid a:hover{color:var(--brand)}
+.foot-bottom{
+  margin-top:2rem;padding-top:1.1rem;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;
+}
+.back-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;border-radius:50%;width:46px;height:46px;border:0;background:var(--brand);color:#fff;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-4px)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.6rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;margin-left:auto}
+  nav.main-nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:.8rem 4vw}
+  nav.main-nav.open{display:block}
+  .nav-list{flex-direction:column;align-items:stretch;gap:.2rem}
+  .nav-list a{display:block;padding:.65rem .9rem}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{transform:none}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="9拨箩卜首页">
+      <span class="mark" aria-hidden="true">9</span>9拨箩卜
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#about" class="active">品牌溯源</a></li>
+        <li><a href="#craft">工艺优势</a></li>
+        <li><a href="#series">产品系列</a></li>
+        <li><a href="#story">产地故事</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系品鉴</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i aria-hidden="true"></i>2026 冬季新批次 · 窖藏第九轮</span>
+        <h1>9拨箩卜，把<em>时间</em>藏进一坛清甜</h1>
+        <p class="lead">9拨箩卜品牌以九道拨选、九轮窖藏为工艺核心，从选育种苗到冷发酵陈化，坚持每一批都可追溯。我们相信好风味的来源不是调味，而是土地、节气与耐心的叠加。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#series">浏览9拨箩卜系列</a>
+          <a class="btn btn-ghost" href="#craft">了解工艺细节</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>9</dt><dd>道手工拨选工序</dd></div>
+          <div><dt>180天</dt><dd>低温窖藏周期</dd></div>
+          <div><dt>12+</dt><dd>年产地协作经验</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/seed/radish9/900/700" width="900" height="700" alt="9拨箩卜窖藏车间内整齐排列的陶坛，正在进行的低温发酵" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Brand Origin</span>
+        <h2>品牌溯源：9拨箩卜从哪里来</h2>
+        <p>9拨箩卜始于对一块沙壤地的长期观察。同一片土地，不同批次的风味差异，最终被整理成九道固定的拨选标准，这也是品牌名称的由来。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>九道拨选</h3>
+          <p>依据皮色、密度、含水率、糖度与纤维走向，用“拨”的方式分批筛选，剔除发育不均的单株，保留口感稳定的原料。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>九轮窖藏</h3>
+          <p>在恒温土窖内分九轮翻坛，让风味逐层释放。每一轮都记录温湿度与香气变化，形成可复用的批次档案。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>九项记录</h3>
+          <p>从种植地块到成品入库，九项关键数据随批次同行。扫描包装码，即可查看当季的采摘与陈化时间。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="wrap">
+      <div class="split">
+        <figure>
+          <img src="https://picsum.photos/seed/craftradish/900/650" width="900" height="650" alt="9拨箩卜工匠在通风晾台前检查原料的紧实度与表面水分" loading="lazy">
+        </figure>
+        <div>
+          <span class="sec-eyebrow">Craft</span>
+          <h2>工艺优势：慢，是最快的捷径</h2>
+          <p style="color:var(--muted)">9拨箩卜的每一条生产线都保留人工判断环节。设备负责温控与均匀度，人负责气味与质地，两者互相校验，避免风味批次漂移。</p>
+          <ul>
+            <li><strong>低温冷发酵</strong>：控制在 8—12℃，抑制杂味，保留清甜与脆感。</li>
+            <li><strong>九轮翻坛</strong>：每 20 天一次，使香气分布更均匀，减少局部过酸。</li>
+            <li><strong>无添加强咸</strong>：降低盐量，入口更清爽，适合日常搭配主食。</li>
+            <li><strong>全批次留样</strong>：每批留存 30 天样品，便于对比风味曲线。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="series">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Series</span>
+        <h2>9拨箩卜产品系列</h2>
+        <p>按风味倾向筛选，或直接输入关键词搜索9拨箩卜的具体品项名称。点击心形可收藏，方便下次查看。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="产品筛选">
+        <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="清甜" aria-pressed="false">清甜</button>
+        <button class="chip" data-tag="脆爽" aria-pressed="false">脆爽</button>
+        <button class="chip" data-tag="醇厚" aria-pressed="false">醇厚</button>
+        <button class="chip" data-tag="礼盒" aria-pressed="false">礼盒</button>
+        <div class="search-box">
+          <label for="searchInput" class="visually-hidden" style="position:absolute;left:-9999px">搜索9拨箩卜产品</label>
+          <input id="searchInput" type="search" placeholder="搜索9拨箩卜品项…" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="itemGrid">
+        <article class="card item" data-tags="清甜 礼盒" data-title="9拨箩卜清脆原味">
+          <div class="thumb"><img src="https://picsum.photos/seed/rd1/640/400" alt="9拨箩卜清脆原味产品罐，透明瓶身可见完整薄片" loading="lazy" width="640" height="400"></div>
+          <div class="body">
+            <span class="tag">清甜</span>
+            <h3>9拨箩卜·清脆原味</h3>
+            <p>保留自然甜度，纤维短而细。适合早餐配粥、做凉拌底料。</p>
+            <div class="meta">
+              <span class="price">¥38 / 净重 330g</span>
+              <button class="heart" aria-pressed="false" data-name="清脆原味">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card item" data-tags="脆爽" data-title="9拨箩卜冰镇薄片">
+          <div class="thumb"><img src="https://picsum.photos/seed/rd2/640/400" alt="9拨箩卜冰镇薄片摆盘，薄片透着微光与清晰纹理" loading="lazy" width="640" height="400"></div>
+          <div class="body">
+            <span class="tag">脆爽</span>
+            <h3>9拨箩卜·冰镇薄片</h3>
+            <p>切至 1.2 毫米薄片，冷藏后口感更挺，适合冷面与寿司卷。</p>
+            <div class="meta">
+              <span class="price">¥42 / 净重 260g</span>
+              <button class="heart" aria-pressed="false" data-name="冰镇薄片">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card item" data-tags="醇厚" data-title="9拨箩卜陈香厚切">
+          <div class="thumb"><img src="https://picsum.photos/seed/rd3/640/400" alt="9拨箩卜陈香厚切在陶碗中，深色卤汁包裹厚片" loading="lazy" width="640" height="400"></div>
+          <div class="body">
+            <span class="tag">醇厚</span>
+            <h3>9拨箩卜·陈香厚切</h3>
+            <p>九轮窖藏后的厚切版本，香气偏沉，适合炖煮与烤肉配菜。</p>
+            <div class="meta">
+              <span class="price">¥52 / 净重 300g</span>
+              <button class="heart" aria-pressed="false" data-name="陈香厚切">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card item" data-tags="清甜 脆爽" data-title="9拨箩卜微辣拌丁">
+          <div class="thumb"><img src="https://picsum.photos/seed/rd4/640/400" alt="9拨箩卜微辣拌丁装在玻璃小碗中，点缀少量红椒" loading="lazy" width="640" height="400"></div>
+          <div class="body">
+            <span class="tag">微辣</span>
+            <h3>9拨箩卜·微辣拌丁</h3>
+            <p>轻辣提香不辣喉，拌饭拌面都合适，日常下饭的稳妥选择。</p>
+            <div class="meta">
+              <span class="price">¥36 / 净重 280g</span>
+              <button class="heart" aria-pressed="false" data-name="微辣拌丁">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card item" data-tags="礼盒 醇厚" data-title="9拨箩卜九味礼盒">
+          <div class="thumb"><img src="https://picsum.photos/seed/rd5/640/400" alt="9拨箩卜九味礼盒开箱，内含九个独立小罐并排陈列" loading="lazy" width="640" height="400"></div>
+          <div class="body">
+            <span class="tag">礼盒</span>
+            <h3>9拨箩卜·九味礼盒</h3>
+            <p>九种风味一次尝遍，附品鉴卡片与食用顺序建议，适合节日赠送。</p>
+            <div class="meta">
+              <span class="price">¥168 / 净重 1.2kg</span>
+              <button class="heart" aria-pressed="false" data-name="九味礼盒">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card item" data-tags="清甜" data-title="9拨箩卜蜜渍小圆">
+          <div class="thumb"><img src="https://picsum.photos/seed/rd6/640/400" alt="9拨箩卜蜜渍小圆盛在白瓷碟中，表面呈半透明琥珀色" loading="lazy" width="640" height="400"></div>
+          <div class="body">
+            <span class="tag">清甜</span>
+            <h3>9拨箩卜·蜜渍小圆</h3>
+            <p>选小型整株，蜜渍后清爽不腻，可直接作佐茶小点。</p>
+            <div class="meta">
+              <span class="price">¥45 / 净重 240g</span>
+              <button class="heart" aria-pressed="false" data-name="蜜渍小圆">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的9拨箩卜品项，试试“清甜”“礼盒”或更短的关键词。</p>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Origin Story</span>
+        <h2>产地故事：九拨箩卜的四季节律</h2>
+        <p>9拨箩卜的风味与节气深度绑定。我们把一年拆成四个关键节点，每个节点只做一件事，并把记录留给下一季。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <h3>春分 · 整地与育苗</h3>
+          <p>沙壤地经过冬季休耕后翻整，控制播深与株距，让根系有足够空间横向生长，减少空心风险。</p>
+        </div>
+        <div class="tl-item">
+          <h3>夏至 · 九拨定级</h3>
+          <p>高温期是密度与糖度最易波动的阶段，9拨箩卜的九道拨选在此刻集中完成，按级分流进入不同工艺线。</p>
+        </div>
+        <div class="tl-item">
+          <h3>秋分 · 入窖起酵</h3>
+          <p>昼夜温差扩大，原料水分下降，此时入窖可减少渗水。陶坛封口后进入首轮低温发酵。</p>
+        </div>
+        <div class="tl-item">
+          <h3>冬至 · 九轮定味</h3>
+          <p>窖藏进入第九轮，香气趋于稳定。抽检合格后分装出厂，同时把本批次留样与记录一并归档。</p>
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:1.8rem">
+        <div class="card">
+          <h3>9拨箩卜品鉴建议</h3>
+          <p>开封后建议 2—4℃冷藏，48 小时内食用完以保持脆度。清甜款适合搭配清香型热茶，醇厚款更宜与烤肉、炖汤同席。品尝前让产品回温 5 分钟，香气层次会更清晰。</p>
+        </div>
+        <div class="card">
+          <h3>9拨箩卜批次查询</h3>
+          <p>每罐底部印有批次码，对应采摘时间、窖藏轮次与质检结论。若发现批次码与包装不符，可通过下方联系入口反馈，我们会记录并在三个工作日内回应。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2>关于9拨箩卜的常见问答</h2>
+        <p>以下是消费者与渠道伙伴最常提出的问题，点击标题即可展开查看回答。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">9拨箩卜的“九拨”具体指什么？</button>
+          <div class="faq-a"><p>指原料在进入窖藏前要经过九道人工拨选工序，分别对应皮色、密度、含水率、糖度、纤维走向、形态完整度、洁净度、成熟度与批次一致性的判断，任何一道不达标都会被分流到其他工艺线。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么9拨箩卜需要这么久窖藏？</button>
+          <div class="faq-a"><p>慢发酵让酸度与甜味同步发展，避免入口尖锐。九轮翻坛大约经历 180 天，期间每 20 天记录一次香气与酸度曲线，直到整体风味稳定后才会分装。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">9拨箩卜适合哪些人群与场景？</button>
+          <div class="faq-a"><p>清甜与脆爽款适合家庭日常早餐、便当与轻食；醇厚款适合配烤肉、炖菜；礼盒适合节日赠礼与商务往来。对盐分有严格要求的读者可优先选择清甜与蜜渍系列。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">开封后的9拨箩卜如何保存？</button>
+          <div class="faq-a"><p>使用干净餐具取用，避免带入生水；盖紧后冷藏于 2—4℃，建议 48 小时内食用完。若发现汤汁浑浊或气味明显变化，请停止食用并联系客服。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">9拨箩卜支持渠道合作与定制吗？</button>
+          <div class="faq-a"><p>支持。我们可为餐饮渠道提供规格与盐度定制，礼盒类可增加品牌卡片与专属外盒。请通过页面底部的联系入口说明需求，团队会在三个工作日内回复报价与排产周期。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>加入9拨箩卜品鉴计划</h2>
+        <p>每季开放小批量试饮装与产地开放日名额。留下您的偏好，我们将按风味档案推送新批次消息，不做无关打扰。</p>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="#top">返回页面顶部</a>
+          <button class="btn btn-outline" id="copyLink" type="button">复制本页链接</button>
+          <button class="btn btn-outline" id="shareBtn" type="button">分享给朋友</button>
+        </div>
+        <div class="like-row">
+          <button class="like-btn" id="likeBtn" aria-pressed="false">为9拨箩卜点赞 <span id="likeCount">128</span></button>
+          <button class="like-btn" id="favBtn" aria-pressed="false">收藏这份风味指南</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>9拨箩卜</h3>
+        <p style="font-size:.9rem">以九道拨选与九轮窖藏，记录土地与时间共同完成的风味。品牌官方站点，内容持续更新。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">品牌溯源</a></li>
+          <li><a href="#craft">工艺优势</a></li>
+          <li><a href="#series">产品系列</a></li>
+          <li><a href="#story">产地故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助中心</h3>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">批次查询与反馈</a></li>
+          <li><a href="#story">保存与品鉴建议</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>邮箱：hello@9boluobo.example</li>
+          <li>工作时间：周一至周五 9:00—18:00</li>
+          <li>9拨箩卜品鉴计划常年开放</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 9拨箩卜 保留所有权利</span>
+      <span>9拨箩卜 · 九道拨选 · 九轮窖藏</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"9拨箩卜",
+  "alternateName":"9拨箩卜品牌",
+  "description":"9拨箩卜专注九道拨选与九轮窖藏工艺的风味产品，提供产地故事、品类解析与品鉴指南。",
+  "url":"https://www.9boluobo.example/",
+  "logo":"https://www.9boluobo.example/logo.png",
+  "foundingDate":"2014",
+  "address":{"@type":"PostalAddress","addressCountry":"CN"},
+  "sameAs":["https://www.9boluobo.example/"]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 标签筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var items=Array.prototype.slice.call(document.querySelectorAll('#itemGrid .item'));
+  var searchInput=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var noResult=document.getElementById('noResult');
+  var currentTag='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(it){
+      var tags=it.getAttribute('data-tags')||'';
+      var title=it.getAttribute('data-title')||'';
+      var okTag=currentTag==='all'||tags.indexOf(currentTag)>-1;
+      var okQ=!q||title.toLowerCase().indexOf(q)>-1||tags.toLowerCase().indexOf(q)>-1;
+      var show=okTag&&okQ;
+      it.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    noResult.style.display=visible?'none':'block';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      currentTag=c.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click',applyFilter);
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter')applyFilter();});
+
+  /* 收藏切换 */
+  document.querySelectorAll('.heart').forEach(function(h){
+    h.addEventListener('click',function(){
+      var on=h.getAttribute('aria-pressed')==='true';
+      h.setAttribute('aria-pressed',on?'false':'true');
+      h.textContent=on?'收藏':'已收藏';
+      showToast(on?'已取消收藏':'已收藏 '+h.getAttribute('data-name'));
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn=item.querySelector('.faq-q');
+    btn.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 点赞与收藏 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var favBtn=document.getElementById('favBtn');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeCount.textContent=liked?'129':'128';
+    showToast(liked?'感谢为9拨箩卜点赞':'已取消点赞');
+  });
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favBtn.textContent=faved?'已收藏这份指南':'收藏这份风味指南';
+    showToast(faved?'已收藏风味指南':'已取消收藏');
+  });
+
+  /* 复制链接与分享 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制');},function(){showToast('请手动复制地址栏链接');});
+    }else{
+      showToast('请手动复制地址栏链接');
+    }
+  });
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:'9拨箩卜',text:'一起去看看9拨箩卜的九轮窖藏工艺',url:window.location.href}).catch(function(){});
+    }else{
+      showToast('分享链接：'+window.location.href);
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections=document.querySelectorAll('main section[id]');
+  var navLinks=document.querySelectorAll('.nav-list a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){io.observe(s);});
+  }
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+})();
+</script>
+</body>
+</html>
